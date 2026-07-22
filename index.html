@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Captain Sheep ⚓🐑</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: "Trebuchet MS", sans-serif;
+}
+
+body {
+    overflow: hidden;
+    height: 100vh;
+    background: linear-gradient(#8ed8ff, #dff8ff);
+    color: #17324d;
+}
+
+.start {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.cloud {
+    position: absolute;
+    width: 160px;
+    height: 50px;
+    background: white;
+    border-radius: 50px;
+    opacity: .8;
+    animation: float 12s infinite linear;
+}
+
+.cloud:nth-child(1) {
+    top: 15%;
+    left: -200px;
+}
+
+.cloud:nth-child(2) {
+    top: 35%;
+    left: -250px;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(130vw);
+    }
+}
+
+.sheep {
+    font-size: 100px;
+    animation: jump 2s infinite;
+}
+
+@keyframes jump {
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+h1 {
+    font-size: 42px;
+    margin-top: 20px;
+}
+
+.message {
+    font-size: 24px;
+    margin-top: 15px;
+}
+
+button {
+    margin-top: 40px;
+    padding: 16px 35px;
+    border: none;
+    border-radius: 40px;
+    background: #fff;
+    color: #17608a;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(0,0,0,.15);
+    animation: appear 2s forwards;
+}
+
+@keyframes appear {
+    from {
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to {
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.wave {
+    position:absolute;
+    bottom:-40px;
+    width:200%;
+    height:150px;
+    background:white;
+    border-radius:50%;
+    animation: waves 8s infinite linear;
+}
+
+@keyframes waves {
+    from {
+        transform:translateX(0);
+    }
+    to {
+        transform:translateX(-50%);
+    }
+}
+
+
+/* MAIN PAGE */
+
+.home {
+    display:none;
+    height:100vh;
+    padding:30px;
+    text-align:center;
+}
+
+.cards {
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px;
+    margin-top:50px;
+}
+
+.card {
+    background:white;
+    border-radius:25px;
+    padding:35px;
+    font-size:22px;
+    box-shadow:0 10px 25px rgba(0,0,0,.12);
+    cursor:pointer;
+    transition:.3s;
+}
+
+.card:hover {
+    transform:translateY(-8px);
+}
+
+@media(max-width:600px){
+
+h1 {
+    font-size:32px;
+}
+
+.cards {
+    grid-template-columns:1fr;
+}
+
+.card {
+    padding:25px;
+}
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="start" id="start">
+
+<div class="cloud"></div>
+<div class="cloud"></div>
+
+
+<div class="sheep">
+🐑
+</div>
+
+<h1>
+Ahoy and Moin! ⚓
+</h1>
+
+<div class="message">
+I’m Captain Sheep…<br>
+Beeee! 🐑<br>
+I’m so happy you’re here! ❤️
+</div>
+
+
+<button onclick="enterSite()">
+⚓ Let’s Go!
+</button>
+
+
+<div class="wave"></div>
+
+</div>
+
+
+
+<div class="home" id="home">
+
+<h1>
+Welcome aboard! ⚓🐑
+</h1>
+
+
+<div class="cards">
+
+<div class="card">
+🌍<br>
+Where are you from?
+</div>
+
+
+<div class="card">
+❤️<br>
+Leave a Greeting
+</div>
+
+
+<div class="card">
+📖<br>
+Guest Book
+</div>
+
+
+<div class="card">
+🐑<br>
+Pet Captain Sheep
+</div>
+
+</div>
+
+</div>
+
+
+
+<audio id="beee">
+</audio>
+
+
+<script>
+
+function enterSite(){
+
+    document.getElementById("start").style.display="none";
+
+    document.getElementById("home").style.display="block";
+
+    let sound = document.getElementById("beee");
+
+    sound.play().catch(()=>{});
+
+}
+
+
+</script>
+
+
+</body>
+</html>
