@@ -62,10 +62,28 @@ body {
 }
 
 .sheep {
+    position: relative;
     font-size: 100px;
     animation: jump 2s infinite;
 }
 
+.face {
+    position: relative;
+}
+
+.captain-hat {
+    position: absolute;
+    top: -35px;
+    right: 20px;
+    font-size: 45px;
+    animation: hatMove 2s infinite;
+}
+
+@keyframes hatMove {
+    50% {
+        transform: rotate(10deg);
+    }
+}
 @keyframes jump {
     50% {
         transform: translateY(-20px);
@@ -185,6 +203,9 @@ h1 {
 
 
 <div class="sheep">
+    <div class="face">🐑</div>
+    <div class="captain-hat">⚓</div>
+</div>
 🐑
 </div>
 
